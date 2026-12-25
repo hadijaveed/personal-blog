@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>a rough mockup of the patient view</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Kalam:wght@400;700&display=block">
+<style>
+@font-face { font-family: 'Virgil'; src: url('https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/excalidraw-assets/Virgil.woff2') format('woff2'); font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 1450px; overflow: hidden; }
+body { font-family: 'Virgil', 'Gloria Hallelujah', 'Kalam', cursive; color: #1e1e1e; -webkit-font-smoothing: antialiased; background: #ffffff; }
+.page { width: 1200px; height: 1450px; position: relative; }
+svg#sketch { position: absolute; inset: 0; width: 1200px; height: 1450px; pointer-events: none; }
+.t { position: absolute; line-height: 1.1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.title { position: absolute; font-size: 58px; left: 0; width: 1200px; top: 36px; text-align: center; white-space: nowrap; }
+.lbl { font-size: 42px; }
+.sub { font-size: 32px; }
+.note { font-size: 36px; line-height: 1.25; }
+.red { color: #c2410c; }
+</style>
+</head>
+<body>
+<div class="page">
+  <svg id="sketch"></svg>
+  <div class="title">a rough mockup of the patient view</div>
+  <div class="t lbl" style="left:90px;top:178px;width:400px;height:72px;align-items:flex-start;text-align:left;">Patient A</div>
+  <div class="t sub" style="left:670px;top:178px;width:440px;height:72px;">complete thru Nov 14</div>
+  <div class="t" style="left:90px;top:300px;width:490px;height:210px;"><div class="sub">before joining</div><div style="font-size:56px;margin-top:14px">$1,240 / mo</div></div>
+  <div class="t" style="left:620px;top:300px;width:490px;height:210px;"><div class="sub">since joining</div><div style="font-size:56px;margin-top:14px">$860 / mo</div></div>
+  <div class="t note" style="left:90px;top:540px;width:600px;height:56px;align-items:flex-start;text-align:left;">by kind of care</div>
+  <div class="t note" style="left:90px;top:610px;width:230px;height:60px;align-items:flex-start;text-align:left;">ER</div>
+  <div class="t note" style="left:900px;top:610px;width:210px;height:60px;align-items:flex-end;text-align:right;">$310</div>
+  <div class="t note" style="left:90px;top:690px;width:230px;height:60px;align-items:flex-start;text-align:left;">imaging</div>
+  <div class="t note" style="left:900px;top:690px;width:210px;height:60px;align-items:flex-end;text-align:right;">$140</div>
+  <div class="t note" style="left:90px;top:770px;width:230px;height:60px;align-items:flex-start;text-align:left;">therapy</div>
+  <div class="t note" style="left:900px;top:770px;width:210px;height:60px;align-items:flex-end;text-align:right;">$90</div>
+  <div class="t" style="left:130px;top:870px;width:700px;height:200px;align-items:flex-start;text-align:left;"><div class="lbl">ER visit, 2 wks ago</div><div class="sub" style="margin-top:12px">at another hospital</div></div>
+  <div class="t note" style="left:860px;top:925px;width:210px;height:90px;">call</div>
+  <div class="t lbl" style="left:90px;top:1110px;width:1020px;height:150px;">tap a number, see its claims</div>
+  <div class="t note red" style="left:60px;top:1345px;width:1080px;height:80px;">a sketch with made-up numbers</div>
+</div>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js" integrity="sha384-1NLkwxMO2sOqcq7rQkFBhIAUJtbt8ziLxhVKVgKfFGMEU8pF+GEq5LVogviveup6" crossorigin="anonymous"></script>
+<script>
+const svg = document.getElementById('sketch');
+const rc = rough.svg(svg);
+const INK = '#1e1e1e', RED = '#c2410c', GREEN = '#2f9e44';
+const FILL = { red: '#ffc9c9', green: '#b2f2bb', amber: '#ffec99', blue: '#a5d8ff', plum: '#d0bfff' };
+let seed = 91;
+const add = el => svg.appendChild(el);
+const base = o => ({ stroke: INK, strokeWidth: 3, roughness: 1, bowing: 1, seed: seed++, ...o });
+function box(x, y, w, h, tint, o = {}) {
+  const r = 22;
+  const d = `M${x+r},${y} L${x+w-r},${y} Q${x+w},${y} ${x+w},${y+r} L${x+w},${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} L${x+r},${y+h} Q${x},${y+h} ${x},${y+h-r} L${x},${y+r} Q${x},${y} ${x+r},${y} Z`;
+  const extra = tint ? { fill: FILL[tint], fillStyle: 'solid' } : { fill: '#ffffff', fillStyle: 'solid' };
+  add(rc.path(d, base({ ...extra, ...o })));
+}
+function line(a, b, c, d, o = {}) { add(rc.line(a, b, c, d, base(o))); }
+function head(px, py, x, y, o) {
+  const a = Math.atan2(y - py, x - px), L = 20;
+  line(x, y, x - L * Math.cos(a - 0.45), y - L * Math.sin(a - 0.45), o);
+  line(x, y, x - L * Math.cos(a + 0.45), y - L * Math.sin(a + 0.45), o);
+}
+function arrow(pts, o = {}) {
+  const oo = { roughness: 0.9, strokeWidth: 3, ...o };
+  add(rc.curve(pts, base(oo)));
+  const n = pts.length; head(pts[n - 2][0], pts[n - 2][1], pts[n - 1][0], pts[n - 1][1], { ...oo, strokeLineDash: undefined });
+}
+
+function rect(x, y, w, h, tint, o = {}) { add(rc.rectangle(x, y, w, h, base({ fill: FILL[tint], fillStyle: 'solid', ...o }))); }
+box(50,150,1100,1160,null,{strokeWidth:4});
+box(670,178,440,72,'amber');
+line(90,272,1110,272);
+box(90,300,490,210,'blue'); box(620,300,490,210,'green');
+rect(330,618,520,44,'amber'); rect(330,698,240,44,'amber'); rect(330,778,150,44,'amber');
+box(90,870,1020,200,'red',{stroke:RED,strokeWidth:4});
+box(860,925,210,90,null);
+box(90,1110,1020,150,'plum');
+</script>
+</body>
+</html>
