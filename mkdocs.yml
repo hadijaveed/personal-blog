@@ -141,10 +141,12 @@ nav:
   #   - index.md
   - About me:
     - "about.md"
+  - Advisory:
+    - "advisory.md"
 
   - Subscribe:
       url: "https://hjaveed.substack.com/subscribe"
       target: _blank
 
 copyright: |
-  &copy; 2024 <a href="https://www.linkedin.com/in/hadijaveed"  target="_blank" rel="noopener">Hadi Javeed</a>
+  &copy; 2026 Hadi Javeed &middot; <a href="mailto:hadij.pk@gmail.com">hadij.pk@gmail.com</a> | <a href="https://hadijaveed.me">Blog</a> | <a href="https://www.linkedin.com/in/hadijaveed" target="_blank" rel="noopener">LinkedIn</a>

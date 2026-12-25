@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>the loop ACCESS opens up</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Kalam:wght@400;700&display=block">
+<style>
+@font-face { font-family: 'Virgil'; src: url('https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/excalidraw-assets/Virgil.woff2') format('woff2'); font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 1120px; overflow: hidden; }
+body { font-family: 'Virgil', 'Gloria Hallelujah', 'Kalam', cursive; color: #1e1e1e; -webkit-font-smoothing: antialiased; background: #ffffff; }
+.page { width: 1200px; height: 1120px; position: relative; }
+svg#sketch { position: absolute; inset: 0; width: 1200px; height: 1120px; pointer-events: none; }
+.t { position: absolute; line-height: 1.1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.title { position: absolute; font-size: 58px; left: 0; width: 1200px; top: 36px; text-align: center; white-space: nowrap; }
+.lbl { font-size: 42px; }
+.sub { font-size: 32px; }
+.note { font-size: 36px; line-height: 1.25; }
+.red { color: #c2410c; }
+</style>
+</head>
+<body>
+<div class="page">
+  <svg id="sketch"></svg>
+  <div class="title">the loop ACCESS opens up</div>
+  <div class="t" style="left:70px;top:190px;width:480px;height:200px;"><div class="lbl">enroll + align</div><div class="sub" style="margin-top:12px">CMS sets the date</div></div>
+  <div class="t" style="left:650px;top:190px;width:480px;height:200px;"><div class="lbl">deliver care</div><div class="sub" style="margin-top:12px">twelve months</div></div>
+  <div class="t" style="left:650px;top:650px;width:480px;height:200px;"><div class="lbl">claims arrive</div><div class="sub" style="margin-top:12px">through BCDA</div></div>
+  <div class="t" style="left:70px;top:650px;width:480px;height:200px;"><div class="lbl">compare spend</div><div class="sub" style="margin-top:12px">before vs after</div></div>
+  <div class="t note red" style="left:350px;top:455px;width:300px;height:130px;">then adjust<br>the care</div>
+  <div class="t note red" style="left:60px;top:930px;width:1080px;height:130px;">enroll, measure, adjust.<br>on the same patients.</div>
+</div>
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js" integrity="sha384-1NLkwxMO2sOqcq7rQkFBhIAUJtbt8ziLxhVKVgKfFGMEU8pF+GEq5LVogviveup6" crossorigin="anonymous"></script>
+<script>
+const svg = document.getElementById('sketch');
+const rc = rough.svg(svg);
+const INK = '#1e1e1e', RED = '#c2410c', GREEN = '#2f9e44';
+const FILL = { red: '#ffc9c9', green: '#b2f2bb', amber: '#ffec99', blue: '#a5d8ff', plum: '#d0bfff' };
+let seed = 31;
+const add = el => svg.appendChild(el);
+const base = o => ({ stroke: INK, strokeWidth: 3, roughness: 1, bowing: 1, seed: seed++, ...o });
+function box(x, y, w, h, tint, o = {}) {
+  const r = 22;
+  const d = `M${x+r},${y} L${x+w-r},${y} Q${x+w},${y} ${x+w},${y+r} L${x+w},${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} L${x+r},${y+h} Q${x},${y+h} ${x},${y+h-r} L${x},${y+r} Q${x},${y} ${x+r},${y} Z`;
+  const extra = tint ? { fill: FILL[tint], fillStyle: 'solid' } : { fill: '#ffffff', fillStyle: 'solid' };
+  add(rc.path(d, base({ ...extra, ...o })));
+}
+function line(a, b, c, d, o = {}) { add(rc.line(a, b, c, d, base(o))); }
+function head(px, py, x, y, o) {
+  const a = Math.atan2(y - py, x - px), L = 20;
+  line(x, y, x - L * Math.cos(a - 0.45), y - L * Math.sin(a - 0.45), o);
+  line(x, y, x - L * Math.cos(a + 0.45), y - L * Math.sin(a + 0.45), o);
+}
+function arrow(pts, o = {}) {
+  const oo = { roughness: 0.9, strokeWidth: 3, ...o };
+  add(rc.curve(pts, base(oo)));
+  const n = pts.length; head(pts[n - 2][0], pts[n - 2][1], pts[n - 1][0], pts[n - 1][1], { ...oo, strokeLineDash: undefined });
+}
+
+box(70,190,480,200,'blue'); box(650,190,480,200,'amber');
+box(650,650,480,200,'plum'); box(70,650,480,200,'green',{stroke:GREEN,strokeWidth:4});
+arrow([[562,290],[600,284],[638,290]]);
+arrow([[890,402],[898,520],[890,638]]);
+arrow([[638,750],[600,756],[562,750]]);
+arrow([[310,638],[302,520],[310,402]],{stroke:RED,strokeWidth:4});
+</script>
+</body>
+</html>
