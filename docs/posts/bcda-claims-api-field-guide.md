@@ -13,6 +13,8 @@ comments: true
 
 When I wrote the [ACCESS field guide](cms-access-infrastructure.md) in September, BCDA got a few sentences near the end. It was the thing you could ask CMS for later. We turned it on in production this month, and I undersold it. If you're an ACCESS participant, this API is worth turning on early.
 
+<!-- more -->
+
 Some context if you're new to this. An [ACCESS participant](https://www.cms.gov/priorities/innovation/innovation-models/access){:target="_blank"} is an organization CMS has approved to enroll Medicare patients in the ACCESS model, manage a chronic condition with them for twelve months, and get paid on outcomes. [BCDA](https://bcda.cms.gov/){:target="_blank"} is the Beneficiary Claims Data API. For a participant it returns the Medicare Part A, B and D claims of the patients aligned to you, which the [RFA](https://www.cms.gov/priorities/innovation/files/access-rfa.pdf#page=34){:target="_blank"} spells out.
 
 So you enroll a patient, CMS aligns them, and you can see what Medicare paid for that person before the alignment date and after it. That's a closed loop, and it's a piece of value-based care a company our size doesn't usually get handed. CMS is evaluating the model on quality and on reduced Medicare spending, so you're looking at the same number they are.
@@ -25,8 +27,6 @@ If you're not the one building it, the short version:
 - Claims trail care by a week or more, so they don't replace real-time ADT or HIE alerts. What they give you is completeness: outside care, Part D meds, coverage changes and the spend number CMS grades you on.
 - The files are large and they're PHI. Stream them into blob storage, keep them untouched, and build everything else from there.
 - Raw claims mean very little to a care team or an AI coach. Most of the value is in how you aggregate them and what you put on the screen.
-
-<!-- more -->
 
 ![The loop ACCESS opens up: enroll and align, deliver care for twelve months, claims arrive through BCDA, compare spend before and after, then adjust the care](../assets/diagrams/bcda-closed-loop.png)
 

@@ -4,76 +4,70 @@ authors:
 hide:
   - toc
 date: 2026-12-25
-readtime: 4
+readtime: 7
 slug: leaving-the-cli-mostly
 comments: true
-description: I told everyone not to fear the CLI. Now most of my personal work happens in T3 Code and Claude Projects. What changed, what stays on my own server, and what's still hard.
+description: Six months after telling everyone not to fear the CLI, most of my personal agent work has moved to T3 Code and Claude Projects. Why the tab model broke, what stays on my own servers, and why reviewing decisions is now the hard part.
 ---
 
-# I'm Leaving the CLI. Mostly.
+# Why I'm Mostly Leaving the CLI
 
-A few months ago I wrote a post telling you [not to fear the CLI](claude-codex-setup-dont-fear-the-cli.md). I meant it. I ran every agent I had in a terminal, in [Herdr](https://herdr.dev/){:target="\_blank"} panes, on [a server I rent](agent-computer-in-the-cloud.md).
-
-Most of my personal work doesn't happen there anymore. It happens in a UI, and a lot of it happens on my phone.
+Six months ago I wrote a post telling people [not to fear the CLI](claude-codex-setup-dont-fear-the-cli.md). I was all in on the terminal back then, running coding agents in split panes inside Ghostty and later in [Herdr](https://herdr.dev/){:target="\_blank"} on [my Linux box in Virginia](agent-computer-in-the-cloud.md). Today, most of my personal and day-to-day agent work doesn't happen in a terminal anymore. It happens in a UI, and a lot of it starts on my phone.
 
 <!-- more -->
 
-## The phone broke it
+## Why the tab model stopped working
 
-Herdr is still great at a desk. But so much of my day now starts on mobile, and a wall of panes on a phone screen is a pain.
+Herdr is still great at a desk with a wide monitor and a keyboard. The problem is that a big chunk of my day now starts on mobile, and opening a terminal multiplexer full of panes on a small screen wears you down fast.
 
-So I tried [Rex](https://superlogical.com/rex){:target="\_blank"}, the new terminal from Mitchell Hashimoto and the team behind Ghostty. I like how it's built. A Rex server runs on your machine and keeps the sessions alive, and native apps on the Mac and iPhone attach to it over SSH or Tailscale. You close the laptop, open the phone, and your session is still there.
+So I gave [Rex](https://superlogical.com/rex){:target="\_blank"} a serious shot. Mitchell Hashimoto and his team at Superlogical built it on `libghostty` with a client-server architecture that I really admire. A server runs on your machine and keeps your shells alive, while native Mac and iPhone apps attach over Tailscale or SSH. You close the laptop, open your phone, and your sessions are still right there.
 
-Rex fixed the connection. It didn't fix my head. I still had a pile of tabs and CLIs, and I was the one remembering which agent was doing what and which one was waiting on me.
+Rex solved the connection and rendering problem, and I still felt worn out using it. Even with built-in status indicators telling you which pane is running or blocked, juggling six or eight CLIs across tabs and repos on a phone still makes you the scheduler. You're the one holding the map in your head of which branch belongs to which task, which thread is safe to ignore, and what actually needs a decision right now.
 
-It turns out I'm not alone. Boris Cherny, who created Claude Code, [posted this week](https://x.com/bcherny/status/2135821783450460597){:target="\_blank"} that he used to cycle through "a bunch of terminal tabs with many checkouts of the same repo" to keep his Claudes unblocked. Now he does 95% of his work in Claude Projects. If the person who built the CLI has moved on from the tabs, I feel a little better about it.
+I don't think it's just me. Boris Cherny, who created Claude Code, [posted this week](https://x.com/bcherny/status/2135821783450460597){:target="\_blank"} that he used to cycle through terminal tabs and multiple checkouts of the same repo to keep his sessions unblocked, and now does 95% of his work in Claude Projects (with the rest through Slack tags, keeping the local terminal for work that has to happen locally). When the person who built the CLI stops juggling terminal tabs, that tells you the tab model ran out of road.
 
 ## T3 Code won me over
 
-I was never a T3 Stack person, and I haven't bought into everything Theo has built. But [T3 Code](https://github.com/pingdotgg/t3code){:target="\_blank"} beat everything else I tried.
+I'll admit I didn't see this one coming. I was never a T3 Stack person, and I haven't bought into everything Theo has shipped over the years. Still, [T3 Code](https://github.com/pingdotgg/t3code){:target="\_blank"} beat every other interface I tried.
 
-It's open source, and it sits on top of the agents you already use. The T3 Code server runs on my machine, and so do Antigravity, Claude Code and Codex. My laptop and phone are just windows into it, showing the same threads. The mobile app is what got me. I open it, I see what needs me, I answer, I close it.
+It's open source, it doesn't resell tokens, and it sits on top of the agent CLIs you already pay for. In my setup, the T3 Code server runs directly on my own Linux machine alongside Antigravity, Claude Code, and Codex. My laptop and phone are just windows into that same server over Tailscale, showing the exact same threads. The mobile app is what got me: I open it, see which thread needs me, reply, and put the phone away without fighting terminal panes.
 
-Running on my machine is the key part for me. My agents are only useful if they can reach my databases and the other tools I work with. My server is locked down, with rules about what it can talk to and what can talk to it. An agent running in Claude's cloud sits outside of that, so for this work it's not an option. With T3 Code I get the nice UI, and the agents stay where the connections already are.
+Running on my own machine is the non-negotiable part. My agents are only useful if they can reach my dev databases, internal tools, and local services. That box sits behind strict rules about what it can talk to and what can talk to it, so an agent running in Claude's cloud is on the wrong side of the wall and can't do half the work I need. With T3 Code I get a good mobile and desktop UI while the agents stay right where the connections already live.
 
-It also lets me stop caring which CLI I'm in. This is roughly how I split things today:
+It also stops me from hopping between CLIs all day. Everything lives in one surface, and I can switch models inside the same thread depending on the job. Right now I mostly use Gemini for personal knowledge work (email, research, writing), Claude for implementation (mostly Opus 5.5, since I've been trying Opus 5.6 since it dropped this week and haven't felt a real step change yet), and GPT-6.3 Astra for video tasks and a slice of knowledge work.
 
-- **Gemini** for most of my personal knowledge work: email, research, writing.
-- **Claude** for implementation. Mostly Opus 5.5. I use 5.6 too, but I haven't seen a step change.
-- **GPT-6.3 Astra** for a few things, like building videos and some knowledge work.
+## Where Claude Projects fits, and where it doesn't
 
-## Claude Projects for the big stuff
+For bigger, long-horizon work that doesn't touch patient data, proprietary systems, or my local databases, I've been using the redesigned [Claude Projects](https://claude.com/resources/articles/projects-redesigned){:target="\_blank"}.
 
-For long-horizon work I use the new [Claude Projects](https://claude.com/resources/articles/projects-redesigned){:target="\_blank"}, as long as there's no patient data or anything proprietary involved, and it doesn't need my databases.
+The UX is genuinely impressive. Anthropic turned Projects from a folder of chats into a persistent coordinator. You talk to one main thread, give it a larger goal, and it scopes the work, spins off parallel cloud threads on their own branches, and keeps track of the pull requests for you. Instead of babysitting eight tabs, it feels like spinning up a persistent agent that handles its own coordination and checks in when it needs a call from you.
 
-The UX is amazing. It feels like starting a persistent agent that just works. You talk to one main conversation, it spins off threads, and it keeps track of the PRs. I don't manage tabs. I ask how it's going.
+Still, I can't put everything there. Connectivity is one blocker. Compliance is the other. Under Anthropic's [HIPAA coverage docs](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers){:target="\_blank"}, classic Projects inside chat can be covered under an Enterprise BAA, while the newer redesigned Projects beta is excluded, and [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview){:target="\_blank"} isn't eligible for a BAA at all. Both are still early. They aren't enterprise-ready for healthcare yet, though they're a pretty clear sneak peek of where this whole category is heading.
 
-## What stays on my server
+That's the "mostly" in the title. Anything touching HIPAA or sensitive production healthcare infrastructure stays on dedicated, locked-down servers, and there I still stick to the CLI without wiring up extra UI harnesses.
 
-The CLI isn't gone. Anything that touches HIPAA or proprietary work stays on dedicated servers behind Tailscale, and there I still use a terminal.
+Even if you never touch patient data, I'd give the same advice I gave when I wrote about [personal agent harnesses](personal-agents-are-a-ux-innovation.md): don't hand your entire working life to Claude, ChatGPT, or any single vendor. Keep a harness running on a machine you control. Yes, the model call still leaves your server, and self-hosting means you own the maintenance and security yourself. In return, your files, credentials, history, and skills don't live inside one company's cloud, and you can swap models whenever the leaderboard shifts.
 
-Connectivity is one reason. Compliance is the other. Anthropic's docs list the new Projects as [not available](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers){:target="\_blank"} under their HIPAA setup, and Claude Managed Agents [isn't eligible for a BAA](https://platform.claude.com/docs/en/managed-agents/overview){:target="\_blank"} yet. Both are in beta. I don't think they're enterprise ready, but they're a sneak peek of where we're going.
+## The bottleneck moved past code review
 
-I'd say the same to anyone, even without patient data. Don't hand your whole life to Claude, or ChatGPT, or any one model. Keep a harness you control. The model call still leaves your machine, but your files, history and skills don't have to live with one vendor. There are plenty of good options now, and T3 Code is one of them.
+Back in June, I wrote that since you're no longer typing most of the code, your job is to review diffs as fast as you can with tools like LazyGit, `hunk`, and `lumen`. Six months later, even that framing feels behind where my day actually goes.
 
-## Starting is easy. Reviewing is hard.
+Starting work has gotten almost too easy. If an idea hits me in the shower and my phone is nearby, I'll dictate it into a thread with [Wispr Flow](https://wisprflow.ai/){:target="\_blank"} and an agent is already building before I'm dry.
 
-If an idea comes to me in the shower and my phone is within reach, I whisper it into one of these threads with [Wispr Flow](https://wisprflow.ai/){:target="\_blank"} and it's running before I'm dry. Kicking off work has never been easier.
+The friction moved to the other end, and I don't mean reading every line of diff. To be clear, in healthcare you can't ship unverified code, and agent-on-agent review has real blind spots when one model writes a subtle bug and another rubber-stamps it. High-stakes boundaries like auth, billing logic, and data security still get real human eyes alongside automated tests and CI. What changed is where my own scarce hours as a CTO actually create value. Most of the time, the hard work isn't reading syntax. It's making judgment calls across three things:
 
-The cost moved to the other end. I don't mean code review. For me, reading code line by line isn't where the value is anymore. I mean these:
+- **Spec review:** Does what we're building actually solve the client's problem, or did it just satisfy the literal prompt?
+- **UI and UX review:** Does this flow make sense to a real person using it on a busy day, or does it only look plausible in a demo?
+- **Architecture and data provenance:** How is data moving through the pipeline, where did each number come from, and can we trace it cleanly when something looks wrong?
 
-- Is this spec what the client actually wants, and does it solve their problem?
-- Does the UI make sense to the person using it?
-- Is the architecture right? How is the data processed, and can we trace where it came from?
+That kind of review is cognitively exhausting, especially while making dozens of other decisions for the team every day. And if I'm honest with myself, part of the pain is self-inflicted. Making it effortless to kick off tasks from my phone means I can easily end up with six or ten agents finishing at once, dumping all those decisions on my desk at the same time. The ceiling here might not even be CLI versus GUI. It might be human work-in-progress limits.
 
-That's cognitively very tough work. As a CTO I'm doing it in between all the other decisions the team needs from me, and ten agents finishing at once doesn't help.
+I want an interface where reviewing and deciding feels as fast as kicking off a thread, and I honestly don't know what that UX looks like yet. Right now we're using rendered HTML artifacts, preview links, and walls of markdown text, and I still lose track of what I'm supposed to inspect next.
 
-What I want is something that makes a decision as easy to make as the work was to start. I don't know what that UX looks like. Today it's HTML artifacts and a lot of text, and I still lose track of what I was supposed to look at.
+## Where I land
 
-## I'll probably switch again
+There's a decent chance my setup looks completely different six months from now. As models get smarter, I expect them to eat a lot of the harnesses and wrapper tools we rely on today, maybe T3 Code included. The interface on top is temporary.
 
-I think models will eat a lot of these harnesses and tools as they get smarter. Maybe T3 Code too. This is just what I'm using right now.
+The part worth holding onto is owning the server, the connections, and the context underneath. You can swap the app on top every few months, and for me that's basically been the cadence.
 
-The part I'd hold on to is owning the server and the context. The app on top can change every few months, and for me it does.
-
-If you've found a good way to review what your agents build, I'd love to hear it. That's the one I haven't figured out.
+If you've found a workflow or UI that actually lowers the cognitive load of reviewing specs, UX, and architecture across parallel agents, I'd love to compare notes. That's the one piece I still haven't figured out.
